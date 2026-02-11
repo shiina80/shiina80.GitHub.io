@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谁是世界上最萌哒人？</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Arial Rounded MT Bold", "微软雅黑", sans-serif;
+        }
+        body {
+            /* 优化配色：温柔粉紫渐变 */
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* 第一页：添加表情包装饰 */
+        .page1 {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        /* 左上角表情包 */
+        .emoji1 {
+            position: absolute;
+            top: -120px;
+            left: -120px;
+            width: 180px;
+            height: 180px;
+            background-image: url('https://i.imgur.com/你的第一张表情包链接');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        /* 右下角表情包 */
+        .emoji2 {
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 200px;
+            height: 200px;
+            background-image: url('https://i.imgur.com/你的第二张表情包链接');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        .title {
+            font-size: 40px;
+            color: #880e4f; /* 深粉紫标题色 */
+            margin-bottom: 80px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-group {
+            display: flex;
+            gap: 60px;
+        }
+        .btn {
+            padding: 20px 50px;
+            font-size: 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-yes {
+            background: #ba68c8; /* 紫粉色按钮 */
+            color: white;
+        }
+        .btn-no {
+            background: #ef9a9a; /* 浅粉色按钮 */
+            color: white;
+            position: relative;
+        }
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        /* 第二页：优化配色+表情包 */
+        .page2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 第二页渐变：浅蓝紫 */
+            background: linear-gradient(135deg, #e1f5fe 0%, #e8eaf6 100%);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+        /* 第二页表情包 */
+        .page2-emoji {
+            width: 250px;
+            height: 250px;
+            background-image: url('https://i.imgur.com/你的第二张表情包链接');
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-bottom: 20px;
+        }
+        .result {
+            font-size: 60px;
+            color: #283593; /* 深紫蓝色文字 */
+            text-align: center;
+            animation: bounce 1s ease infinite alternate;
+        }
+        /* 调整“小秋”的颜色+样式 */
+        .name {
+            font-size: 80px;
+            color: #d81b60; /* 亮粉色突出 */
+            margin: 30px 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            animation: flash 1.5s ease infinite;
+            /* 增加描边更醒目 */
+            -webkit-text-stroke: 2px #fce4ec;
+        }
+        /* 动画效果 */
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        @keyframes flash {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 第一页：提问页（添加表情包） -->
+    <div class="page1">
+        <div class="emoji1"></div>
+        <h1 class="title">想知道谁是世界上最萌哒人嘛?</h1>
+        <div class="btn-group">
+            <button class="btn btn-yes" onclick="goToPage2()">想</button>
+            <button class="btn btn-no" id="noBtn">不想</button>
+        </div>
+        <div class="emoji2"></div>
+    </div>
+
+    <!-- 第二页：结果页（添加表情包） -->
+    <div class="page2">
+        <div class="page2-emoji"></div>
+        <div class="result">答案就是——</div>
+        <div class="name">小秋</div>
+        <div class="result">世界上最萌哒人呀！✨</div>
+    </div>
+
+    <script>
+        // 获取元素
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.querySelector('.btn-yes');
+        const page1 = document.querySelector('.page1');
+        const page2 = document.querySelector('.page2');
+
+        // 点击“不想”按钮：“想”按钮放大覆盖屏幕
+        noBtn.addEventListener('click', function() {
+            yesBtn.style.transition = 'all 1.5s ease-in-out';
+            yesBtn.style.transform = 'scale(100)';
+            yesBtn.style.zIndex = '15';
+            // 隐藏“不想”按钮
+            noBtn.style.opacity = '0';
+            noBtn.style.pointerEvents = 'none';
+        });
+
+        // 点击“想”按钮：跳转到第二页
+        function goToPage2() {
+            page1.style.display = 'none';
+            page2.style.display = 'flex';
+        }
+
+        // 防止“不想”按钮被拖走（增强互动）
+        noBtn.addEventListener('mousemove', function(e) {
+            const btnRect = noBtn.getBoundingClientRect();
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            if (mouseX > btnRect.left - 50 && mouseX < btnRect.right + 50 &&
+                mouseY > btnRect.top - 50 && mouseY < btnRect.bottom + 50) {
+                const randomX = Math.random() * 100 - 50;
+                const randomY = Math.random() * 100 - 50;
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
